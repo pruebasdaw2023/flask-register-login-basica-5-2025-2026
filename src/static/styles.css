@@ -1,0 +1,52 @@
+:root {
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.container-narrow {
+  max-width: 520px;
+}
+
+.card-flat {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.form-control, .btn {
+  border-radius: 10px;
+}
+
+.small-muted {
+  color: var(--muted);
+}
+
+/* Toast */
+.toast {
+  min-width: 320px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+/* Avatar con inicial */
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #0d6efd; /* Azul Bootstrap */
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 14px;
+}

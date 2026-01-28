@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card-flat p-4">
+  <h1 class="h4 mb-3">Login</h1>
+
+  <form method="post" action="{{ url_for('login_submit') }}">
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input class="form-control" type="email" name="email" autocomplete="email">
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Password</label>
+      <input class="form-control" type="password" name="password" autocomplete="current-password">
+    </div>
+
+    <button class="btn btn-primary w-100" type="submit">Entrar</button>
+  </form>
+
+  <p class="small-muted mt-3 mb-0">
+    ¿No tienes cuenta? <a href="{{ url_for('register_form') }}">Crear cuenta</a>
+  </p>
+</div>
+
+{% endblock %}

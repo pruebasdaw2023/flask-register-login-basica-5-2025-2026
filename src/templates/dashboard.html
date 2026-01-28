@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card-flat p-4">
+  <h1 class="h4 mb-2">Dashboard</h1>
+  <p class="mb-3">Bienvenido/a, <strong>{{ name }}</strong></p>
+
+  <a class="btn btn-outline-secondary" href="{{ url_for('logout') }}">Logout</a>
+</div>
+
+{% endblock %}

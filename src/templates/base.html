@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title or "DAW Auth" }}</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='styles.css') }}" rel="stylesheet">
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg bg-white border-bottom">
+    <div class="container container-narrow">
+      <a class="navbar-brand" href="{{ url_for('home') }}">DAW Auth</a>
+
+      <div class="ms-auto d-flex align-items-center gap-3">
+        {% if session.get("user_id") %}
+          <div class="d-flex align-items-center gap-2">
+            <div class="avatar">
+              {{ session.get("user_name")[0] }}
+            </div>
+            <span class="small-muted">
+              Hola, <strong>{{ session.get("user_name") }}</strong>
+            </span>
+          </div>
+
+          <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('dashboard') }}">Dashboard</a>
+          <a class="btn btn-outline-danger btn-sm" href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+          <a class="btn btn-outline-primary btn-sm" href="{{ url_for('login') }}">Login</a>
+          <a class="btn btn-primary btn-sm" href="{{ url_for('register_form') }}">Register</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  <main class="container container-narrow py-4">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- TOASTS: ARRIBA + CENTRADO -->
+  <div class="toast-container position-fixed top-0 start-50 translate-middle-x p-3"
+       style="z-index: 1100;">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="toast text-bg-{{ category }} mb-2"
+               role="alert"
+               aria-live="assertive"
+               aria-atomic="true"
+               data-bs-delay="3500">
+
+            <div class="d-flex">
+              <div class="toast-body text-center">
+                {{ msg }}
+              </div>
+
+              <button type="button"
+                      class="btn-close btn-close-white me-2 m-auto"
+                      data-bs-dismiss="toast"
+                      aria-label="Cerrar">
+              </button>
+            </div>
+
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    (function () {
+      var toastElList = document.querySelectorAll('.toast');
+      for (var i = 0; i < toastElList.length; i++) {
+        var t = new bootstrap.Toast(toastElList[i]);
+        t.show();
+      }
+    })();
+  </script>
+</body>
+</html>
